@@ -75,6 +75,10 @@ input is excluded. Keep claims accurate for the actual implementation.
 
 ## Test-case format
 
+Read this section before adding or editing tests. When I ask to comment out
+assertions, leave the active test's input setup, expected value, result, and
+print statements active so I can inspect the output.
+
 For recursion implementations, never add tests that exceed Python's default
 recursion-depth limit. In particular, do not add the minimum-coins case
 `nums = [2, 1], target = 10000` or equivalent deep-recursion cases. Choose
