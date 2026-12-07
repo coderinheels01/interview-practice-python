@@ -270,11 +270,10 @@ def max_profit_tabulation_space_optimized(prices: list[int]) -> int:
     # 1. Set both states to zero when there are no trading days left.
     size: int = len(prices)
     next_day_profit: list[int] = [0, 0]
+    # 2. Start today's row and compare buying with waiting.
+    curr_profit_dp: list[int] = [0, 0]
 
     for index in range(size - 1, -1, -1):
-        # 2. Start today's row and compare buying with waiting.
-        curr_profit_dp: list[int] = [0, 0]
-
         curr_profit_dp[1] = max(-prices[index] + next_day_profit[0], next_day_profit[1])
         # 3. Compare selling with holding the share.
         curr_profit_dp[0] = max(prices[index] + next_day_profit[1], next_day_profit[0])
